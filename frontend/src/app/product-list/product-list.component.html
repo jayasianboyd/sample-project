@@ -1,0 +1,95 @@
+<div class="container">
+  
+  <div class="tab-menu">
+    <button 
+      [class.active]="activeTab === 'products'" 
+      (click)="switchTab('products')">
+     จัดการสินค้า
+    </button>
+    <button 
+      [class.active]="activeTab === 'users'" 
+      (click)="switchTab('users')">
+     จัดการผู้ใช้งาน
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="activeTab === 'products'" class="tab-content">
+    <h2>รายการสินค้า (จาก C# Web API)</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>ชื่อสินค้า</th>
+          <th>รายละเอียด</th>
+          <th>ราคา</th>
+          <th>คงเหลือ</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.description }}</td>
+          <td>{{ p.price | number:'1.2-2' }}</td>
+          <td>{{ p.stock }}</td>
+          <td>
+            <button class="btn-delete" (click)="deleteProduct(p.id)">ลบ</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>เพิ่มสินค้าใหม่</h3>
+    <form (ngSubmit)="addProduct()" class="add-form">
+      <input type="text" placeholder="ชื่อสินค้า" [(ngModel)]="newProduct.name" name="name" required />
+      <input type="text" placeholder="รายละเอียด" [(ngModel)]="newProduct.description" name="description" />
+      <input type="number" placeholder="ราคา" [(ngModel)]="newProduct.price" name="price" />
+      <input type="number" placeholder="จำนวนคงเหลือ" [(ngModel)]="newProduct.stock" name="stock" />
+      <button type="submit" class="btn-submit">เพิ่มสินค้า</button>
+    </form>
+  </div>
+
+  <div *ngIf="activeTab === 'users'" class="tab-content">
+    <h2>รายการผู้ใช้งาน</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td>{{ u.user_id }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.role }}</td>
+          <td>{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.phone }}</td>
+          <td>
+            <button class="btn-delete" (click)="deleteUser(u.user_id)">ลบ</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>เพิ่มผู้ใช้ใหม่</h3>
+    <form (ngSubmit)="addUser()" class="add-form">
+      <input type="text" placeholder="Username" [(ngModel)]="newUser.username" name="username" required />
+      <input type="text" placeholder="Role" [(ngModel)]="newUser.role" name="role" />
+      <input type="text" placeholder="Full Name" [(ngModel)]="newUser.full_name" name="full_name" />
+      <input type="email" placeholder="Email" [(ngModel)]="newUser.email" name="email" />
+      <input type="text" placeholder="Phone" [(ngModel)]="newUser.phone" name="phone" />
+      <button type="submit" class="btn-submit">เพิ่มข้อมูล</button>
+    </form>
+  </div>
+
+</div>

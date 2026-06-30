@@ -1,0 +1,118 @@
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  font-family: Arial, sans-serif;
+}
+
+/* สไตล์สำหรับเมนู Tab */
+.tab-menu {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.tab-menu button {
+  background-color: #f1f1f1;
+  color: #333;
+  border: 1px solid #ccc;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px 6px 0 0; /* ทำให้ขอบมนแค่ด้านบน */
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-menu button:hover {
+  background-color: #e2e2e2;
+}
+
+/* เมื่อ Tab นั้นถูกเลือก (Active) */
+.tab-menu button.active {
+  background-color: #1976d2;
+  color: white;
+  border-color: #1976d2;
+  font-weight: bold;
+}
+
+.tab-content {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* สไตล์ตาราง (เปลี่ยนชื่อคลาสจาก product-table เป็น data-table ให้ครอบคลุม) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* เพิ่มเงาให้ตารางนิดหน่อย */
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.add-form input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.btn-submit {
+  padding: 8px 16px;
+  background-color: #28a745; /* เปลี่ยนปุ่มเพิ่มเป็นสีเขียว */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #218838;
+}
+
+.btn-delete {
+  padding: 6px 12px;
+  background-color: #dc3545; /* เปลี่ยนปุ่มลบเป็นสีแดง */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background-color: #c82333;
+}
+
+.error {
+  color: #dc3545;
+  background-color: #f8d7da;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
